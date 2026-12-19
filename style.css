@@ -79,3 +79,4 @@ footer .awning{border-bottom:0}
   .bar{display:none}body{padding-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+.preview a{color:inherit;text-decoration:underline}
