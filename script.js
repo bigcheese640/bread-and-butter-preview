@@ -4,10 +4,10 @@ var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function t(h){return(h%12||12)+(h<12?'am':'pm')}
 function status(d,mins){
   var o=H[d];
-  if(mins>=o[0]*60&&mins<o[1]*60)return['open','Open now — until '+t(o[1])];
-  if(mins<o[0]*60)return['closed','Closed — opens '+t(o[0])+' today'];
+  if(mins>=o[0]*60&&mins<o[1]*60)return['open','Open now until '+t(o[1])];
+  if(mins<o[0]*60)return['closed','Closed. Opens '+t(o[0])+' today'];
   var n=(d+1)%7;
-  return['closed','Closed — opens '+t(H[n][0])+' tomorrow'];
+  return['closed','Closed. Opens '+t(H[n][0])+' tomorrow'];
 }
 (function(){
   var p={};
