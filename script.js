@@ -9,7 +9,7 @@ function status(d,mins){
   var n=(d+1)%7;
   return['closed','Closed. Opens '+t(H[n][0])+' tomorrow'];
 }
-(function(){
+function update(){
   var p={};
   new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',hour:'numeric',minute:'numeric',hourCycle:'h23'})
     .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
@@ -17,5 +17,7 @@ function status(d,mins){
   var el=document.getElementById('status');
   el.textContent=s[1];el.className='status '+s[0];
   var row=document.querySelector('#hours tr[data-d="'+d+'"]');
+  document.querySelectorAll('#hours tr').forEach(function(r){r.className='';r.removeAttribute('aria-current')});
   if(row){row.className='now';row.setAttribute('aria-current','date')}
-})();
+}
+update();setInterval(update,60000);
